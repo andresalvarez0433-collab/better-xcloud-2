@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         Better xCloud (Lite)
-// @namespace    https://github.com/redphx
+// @name         NovaCloud (based on Better xCloud)
+// @namespace    https://github.com/andresalvarez0433-collab/better-xcloud-2
 // @version      [[VERSION]]
-// @description  Improve Xbox Cloud Gaming (xCloud) experience
-// @author       redphx
+// @description  NovaCloud: Better xCloud features plus game statistics and input detection
+// @author       NovaCloud contributors; original Better xCloud by redphx
 // @license      MIT
 // @match        https://www.xbox.com/*/play*
 // @match        https://www.xbox.com/*/auth/msa?*loggedIn*
