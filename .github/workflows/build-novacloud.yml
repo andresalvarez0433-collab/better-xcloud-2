@@ -1,0 +1,48 @@
+name: Build NovaCloud Beta
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [novacloud-beta]
+    paths:
+      - "src/**"
+      - "build.ts"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/build-novacloud.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build userscript
+        run: |
+          bun build.ts --version=0.1.0-beta.1 --pretty
+          cp dist/better-xcloud.pretty.user.js dist/NovaCloud-Beta.user.js
+          mkdir -p package
+          cp dist/NovaCloud-Beta.user.js package/
+          cp LICENSE package/
+          cat > package/LEEME.txt <<'EOF'
+          NovaCloud Beta
+          Basado en Better xCloud (MIT), de redphx.
+          Instalar NovaCloud-Beta.user.js con Tampermonkey o Violentmonkey.
+          Conserva las funciones originales de Better xCloud.
+          Esta beta añade detección de mando/teclado/ratón y estadísticas por juego.
+          Los contadores se incrementan manualmente; el reconocimiento automático de cofres, muertes y eliminaciones aún está en desarrollo.
+          Compatible con https://www.xbox.com/play
+          EOF
+          cd package && zip -r ../dist/NovaCloud-Beta.zip .
+      - name: Upload NovaCloud
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaCloud-Beta
+          path: dist/NovaCloud-Beta.zip
+          if-no-files-found: error
