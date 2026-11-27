@@ -167,6 +167,7 @@ export class NovaCloudStats {
         if (this.detectController()) this.setInputMode("Mando conectado");
         window.addEventListener("keydown", this.onKeyDown, true);
         window.addEventListener("mousemove", this.onMouseMove, true);
+        window.addEventListener("mousedown", this.onMouseMove, true);
         window.addEventListener("gamepadconnected", this.onGamepadConnected);
         window.addEventListener("gamepaddisconnected", this.onGamepadDisconnected);
     }
@@ -175,6 +176,7 @@ export class NovaCloudStats {
         this.isRunning = false;
         window.removeEventListener("keydown", this.onKeyDown, true);
         window.removeEventListener("mousemove", this.onMouseMove, true);
+        window.removeEventListener("mousedown", this.onMouseMove, true);
         window.removeEventListener("gamepadconnected", this.onGamepadConnected);
         window.removeEventListener("gamepaddisconnected", this.onGamepadDisconnected);
         this.panel?.remove();
