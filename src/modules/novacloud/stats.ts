@@ -79,6 +79,7 @@ export class NovaCloudStats {
         style.textContent = `
 #novacloud-stats{position:fixed;right:14px;top:90px;z-index:2147483000;width:238px;padding:12px;border:1px solid #ffffff2b;border-radius:12px;background:#10131fee;color:#fff;font:13px/1.4 Arial,sans-serif;box-shadow:0 8px 30px #0009;backdrop-filter:blur(10px)}
 #novacloud-stats *{box-sizing:border-box}
+#novacloud-stats .nc-hidden{display:none!important}
 #novacloud-stats .nc-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}
 #novacloud-stats .nc-game{color:#b8c5d9;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
 #novacloud-stats .nc-input{color:#8ed7ff;font-size:11px;margin-bottom:9px}
