@@ -49,6 +49,7 @@ import { StreamUiHandler } from "./modules/stream/stream-ui";
 import { TrueAchievements } from "./utils/true-achievements";
 import { localRedirect } from "./modules/ui/ui";
 import { handleDeepLink } from "./utils/deep-link";
+import { NovaCloudStats } from "./modules/novacloud/stats";
 
 SettingsManager.getInstance();
 
@@ -447,6 +448,7 @@ function main() {
     StreamStatsCollector.setupEvents();
     StreamBadges.setupEvents();
     StreamStats.setupEvents();
+    NovaCloudStats.setupEvents();
 
     if (isFullVersion()) {
         WebGPUPlayer.prepare();
